@@ -81,3 +81,6 @@ exempt = ["specs/*", "specs/**/*"]
 
 [tool.setuptools.exclude-package-data]
 "*" = ["**/__pycache__/**", "**/*.pyc"]
+
+[tool.complexity]
+census = true
