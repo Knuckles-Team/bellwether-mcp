@@ -27,7 +27,7 @@ email = "maintainers@knuckles.team"
 text = "MIT"
 
 [project.optional-dependencies]
-test = ["pytest-xdist>=3.8.0", "pytest>=9.1.1", "pytest-asyncio>=1.4.0", "pytest-cov>=7.1.0"]
+test = ["pytest-xdist>=3.8.0", "pytest>=9.2.0", "pytest-asyncio>=1.5.0", "pytest-cov>=7.1.0"]
 
 [project.scripts]
 bellwether-mcp = "bellwether_mcp.mcp_server:mcp_server"
@@ -55,7 +55,7 @@ ignore_missing_imports = true
 check_untyped_defs = true
 
 [dependency-groups]
-dev = ["bump2version==1.0.1", "pytest-timeout>=2.4.0", "mypy>=1.20.2", "ruff>=0.16.0"]
+dev = ["bump2version>=1.0.1", "pytest-timeout>=2.4.0", "mypy>=2.4.1", "ruff>=0.17.6"]
 
 [tool.setuptools.package-data]
 bellwether_mcp = ["main_agent.json", "mcp_config.json", "prompts/**", "skills/**", "ontology/**", "connectors/**"]
