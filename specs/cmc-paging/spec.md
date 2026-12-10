@@ -1,5 +1,7 @@
 # CONN-BELLWETHER-MCP-CMC-PAGING — CoinMarketCap listing pagination
 
+Part: conn.finance.bellwether-mcp — bellwether-mcp
+
 Owner: bellwether-mcp. Cross-repo IDs: `SCION-FINANCE-SOURCES-R001`.
 
 ## Purpose and user stories

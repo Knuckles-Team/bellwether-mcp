@@ -1,5 +1,7 @@
 # CONN-BELLWETHER-MCP-FOMC-ANNOUNCEMENTS — Sourced decision times
 
+Part: conn.finance.bellwether-mcp — bellwether-mcp
+
 Owner: bellwether-mcp. Cross-repo ID: SCION-FINANCE-SOURCES-R001.
 
 ## Purpose and scope
