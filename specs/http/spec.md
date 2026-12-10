@@ -1,5 +1,7 @@
 # CONN-BELLWETHER-MCP-HTTP — Outbound HTTP pacing
 
+Part: conn.finance.bellwether-mcp — bellwether-mcp
+
 Owner: bellwether-mcp. Cross-repo IDs: `SCION-CENTRALIZED-CAPABILITIES-R005`.
 Public provenance: SDK centralization audit of 2026-10-22, which found a copied request limiter in this connector.
 
