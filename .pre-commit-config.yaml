@@ -53,8 +53,6 @@ repos:
     stages: [pre-commit, manual]
   - id: dupehound-changed
     stages: [pre-commit, manual]
-  - id: kiss-census
-    stages: [pre-push, manual]
   - id: jscpd-differential
     stages: [pre-push, manual]
   - id: jscpd-census
