@@ -52,6 +52,8 @@ CONNECTOR = "bellwether-mcp"
 TENANT = "tenant:bellwether-test"
 PRINCIPAL = "service:connector"
 GRAPH = "bellwether-test"
+# The engine stamps the source record id under the core ontology property.
+CORE_SOURCE_RECORD_ID = "https://knuckles-team.github.io/ontology/core#sourceRecordId"
 HMAC = "bellwether-test-auth-0123456789abcdef"
 SIGNER = "bellwether-test-signer-0123456789abcdef"
 DATA_KEY = "bellwether-test-encryption-0123456789abcdef"
@@ -284,7 +286,7 @@ async def test_fred_served_graph_and_liquidity(graph_socket, monkeypatch):
                         and row["source_provenance"]["connector"] == CONNECTOR
                         and row["realtime_start"] == "2026-09-24"
                         and row["realtime_end"] == "2026-09-24"
-                        and row["source_record_id"]
+                        and row[CORE_SOURCE_RECORD_ID]
                         == f"{row['series_id']}:{row['date']}:{row['realtime_start']}"
                         for row in rows
                     )
