@@ -82,6 +82,7 @@ def test_record_id_is_the_decision_date():
     assert result["items"][0]["id"] == result["items"][0]["decision_date"]
 
 
+@pytest.mark.spec("CONN-BELLWETHER-MCP-FOMC-ANNOUNCEMENTS-R001")
 def test_returned_announcement_times_match_sourced_release_dates():
     records = fomc_calendar.list_meetings()["items"]
     for record in records:
