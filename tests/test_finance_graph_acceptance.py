@@ -7,7 +7,7 @@ import asyncio
 import hashlib
 import json
 import os
-import subprocess  # nosec B404 - fixed test server argv
+import subprocess
 import time
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -17,9 +17,6 @@ import pytest
 
 pytestmark = pytest.mark.integration
 
-pytest.importorskip("medulla")
-pytest.importorskip("scion_sdk.finance.market_source")
-
 from medulla import MedullaClient
 from medulla.client import SyncMedullaClient
 from medulla.connector_pack import ConnectorPackClient
@@ -28,14 +25,12 @@ from medulla.generated.connector_pack import (
     McpCatalogSnapshotBinding,
     PackProducer,
 )
-from medulla.server_binary import (
-    ServerBinaryNotFoundError,
-    resolve_server_binary,
-)
+from medulla.server_binary import resolve_server_binary
 from scion_sdk.adapters.mcp_tool import McpToolSourceAdapter
 from scion_sdk.artifacts.pack import build_content_pack
 from scion_sdk.artifacts.resources import ResourceArtifactKind
 from scion_sdk.artifacts.tools import ToolArtifactKind
+from scion_sdk.finance import liquidity_panel
 from scion_sdk.finance.etf_flows import etf_fund_flows_from_source
 from scion_sdk.finance.market_source import (
     MarketSourceAdapter,
@@ -57,9 +52,9 @@ CONNECTOR = "bellwether-mcp"
 TENANT = "tenant:bellwether-test"
 PRINCIPAL = "service:connector"
 GRAPH = "bellwether-test"
-HMAC = "bellwether-test-auth-0123456789abcdef"  # nosec B105
-SIGNER = "bellwether-test-signer-0123456789abcdef"  # nosec B105
-DATA_KEY = "bellwether-test-encryption-0123456789abcdef"  # nosec B105
+HMAC = "bellwether-test-auth-0123456789abcdef"
+SIGNER = "bellwether-test-signer-0123456789abcdef"
+DATA_KEY = "bellwether-test-encryption-0123456789abcdef"
 
 
 def _context(scopes):
@@ -77,10 +72,7 @@ def _context(scopes):
 
 @pytest.fixture
 def graph_socket(tmp_path_factory):
-    try:
-        binary = os.environ.get("MEDULLA_TEST_BINARY") or resolve_server_binary()
-    except ServerBinaryNotFoundError:
-        pytest.skip("medulla server is not installed")
+    binary = os.environ.get("MEDULLA_TEST_BINARY") or resolve_server_binary()
     tmp_path = tmp_path_factory.mktemp("eg")
     socket = tmp_path / "eg.sock"
     security = tmp_path / "security"
@@ -112,7 +104,7 @@ def graph_socket(tmp_path_factory):
             env=env,
             stdout=log,
             stderr=subprocess.STDOUT,
-        )  # nosec B603
+        )
         try:
             deadline = time.monotonic() + 30
             while not socket.exists():
@@ -255,7 +247,6 @@ async def _sync(session, client, context, contract, stream, kind, mapping, param
 
 
 async def test_fred_served_graph_and_liquidity(graph_socket, monkeypatch):
-    panel_module = pytest.importorskip("scion_sdk.finance.liquidity_panel")
     monkeypatch.setenv("MCP_FLEET_REGISTRATION", "false")
     monkeypatch.setattr(tools_macro_series, "resolve_fred_api_key", lambda: "test-key")
     payload = json.loads(
@@ -297,7 +288,7 @@ async def test_fred_served_graph_and_liquidity(graph_socket, monkeypatch):
                         == f"{row['series_id']}:{row['date']}:{row['realtime_start']}"
                         for row in rows
                     )
-                panel = await panel_module.read_liquidity_panel(
+                panel = await liquidity_panel.read_liquidity_panel(
                     client,
                     as_of=datetime.now(UTC) + timedelta(seconds=1),
                     max_age=timedelta(days=365),
