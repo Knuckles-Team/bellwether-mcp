@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-import httpx
 import os
+
+import httpx
 import pytest
 
 from bellwether_mcp.api import coinmarketcap
@@ -45,7 +46,9 @@ async def test_list_listings_second_page_offset(fixture):
         return json_response(payload)
 
     async with mock_client("https://pro-api.coinmarketcap.com", handler) as client:
-        await coinmarketcap.list_listings(client, api_key=_TEST_API_KEY, start=100, limit=100)
+        await coinmarketcap.list_listings(
+            client, api_key=_TEST_API_KEY, start=100, limit=100
+        )
 
     assert seen_params["start"] == "101"
 
@@ -57,7 +60,9 @@ async def test_get_quotes_flattens_symbol_keyed_data(fixture):
     async with mock_client(
         "https://pro-api.coinmarketcap.com", lambda r: json_response(payload)
     ) as client:
-        result = await coinmarketcap.get_quotes(client, api_key=_TEST_API_KEY, symbols="BTC,ETH")
+        result = await coinmarketcap.get_quotes(
+            client, api_key=_TEST_API_KEY, symbols="BTC,ETH"
+        )
 
     symbols = {item["symbol"] for item in result["items"]}
     assert symbols == {"BTC", "ETH"}
@@ -256,7 +261,9 @@ async def test_empty_global_snapshot_refuses_and_empty_collections_are_valid(
     async with mock_client(
         "https://pro-api.coinmarketcap.com", lambda r: json_response({"data": {}})
     ) as client:
-        quotes = await coinmarketcap.get_quotes(client, api_key=_TEST_API_KEY, symbols="BTC")
+        quotes = await coinmarketcap.get_quotes(
+            client, api_key=_TEST_API_KEY, symbols="BTC"
+        )
     assert listings["items"] == quotes["items"] == []
 
 

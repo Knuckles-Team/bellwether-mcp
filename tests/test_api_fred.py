@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-import httpx
 import os
+
+import httpx
 import pytest
 
 from bellwether_mcp.api import fred
@@ -20,7 +21,9 @@ async def test_get_observations_maps_missing_value_dot_to_none(fixture):
     async with mock_client(
         "https://api.stlouisfed.org/fred", lambda r: json_response(payload)
     ) as client:
-        result = await fred.get_observations(client, api_key=_TEST_API_KEY, series_id="WALCL")
+        result = await fred.get_observations(
+            client, api_key=_TEST_API_KEY, series_id="WALCL"
+        )
 
     assert result["total"] == 3
     values = [item["value"] for item in result["items"]]
@@ -69,7 +72,9 @@ async def test_get_vintage_dates_lists_every_revision(fixture):
     async with mock_client(
         "https://api.stlouisfed.org/fred", lambda r: json_response(payload)
     ) as client:
-        result = await fred.get_vintage_dates(client, api_key=_TEST_API_KEY, series_id="WALCL")
+        result = await fred.get_vintage_dates(
+            client, api_key=_TEST_API_KEY, series_id="WALCL"
+        )
 
     assert result["total"] == 3
     assert [item["vintage_date"] for item in result["items"]] == [
@@ -218,7 +223,9 @@ async def test_empty_observation_page_is_valid():
         "https://api.stlouisfed.org/fred",
         lambda r: json_response({"observations": [], "count": 0}),
     ) as client:
-        result = await fred.get_observations(client, api_key=_TEST_API_KEY, series_id="WALCL")
+        result = await fred.get_observations(
+            client, api_key=_TEST_API_KEY, series_id="WALCL"
+        )
     assert result["items"] == []
     assert result["total"] == 0
 
@@ -273,7 +280,9 @@ async def test_empty_vintage_date_page_is_valid():
         "https://api.stlouisfed.org/fred",
         lambda r: json_response({"vintage_dates": [], "count": 0}),
     ) as client:
-        result = await fred.get_vintage_dates(client, api_key=_TEST_API_KEY, series_id="WALCL")
+        result = await fred.get_vintage_dates(
+            client, api_key=_TEST_API_KEY, series_id="WALCL"
+        )
     assert result["items"] == []
     assert result["total"] == 0
 
@@ -324,7 +333,9 @@ async def test_observation_keeps_exact_value_and_capture_time(fixture):
     async with mock_client(
         "https://api.stlouisfed.org/fred", lambda _: json_response(payload)
     ) as client:
-        result = await fred.get_observations(client, api_key=_TEST_API_KEY, series_id="WALCL")
+        result = await fred.get_observations(
+            client, api_key=_TEST_API_KEY, series_id="WALCL"
+        )
     after = datetime.now(UTC)
     assert [item["value_text"] for item in result["items"]] == [
         "7215432",
