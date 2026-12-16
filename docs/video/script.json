@@ -1,0 +1,37 @@
+{
+  "topic": "bellwether-mcp — sourced decision times",
+  "voice": "af_heart",
+  "speed": 165,
+  "sentences": [
+    {
+      "beat": "hook",
+      "source": "README.md",
+      "text": "Not a venue-specific OHLCV feed."
+    },
+    {
+      "beat": "framing",
+      "source": "README.md",
+      "text": "bellwether-mcp serves its domain over MCP as an agent-connector-sdk connector."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "Missing or conflicting AUM refuses the read."
+    },
+    {
+      "beat": "connect",
+      "source": "README.md",
+      "text": "Each record retains the capture time of each provider response."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "Format code using ruff format ."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "Lint code using ruff check ."
+    }
+  ]
+}
