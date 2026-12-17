@@ -9,3 +9,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T003 [US1] CONN-BELLWETHER-MCP-CONNECTOR-CONTENT-R003 Crypto analyst agent.
 - [ ] T004 [US1] CONN-BELLWETHER-MCP-CONNECTOR-CONTENT-R004 Macro analyst agent.
 - [ ] T005 [US1] CONN-BELLWETHER-MCP-CONNECTOR-CONTENT-R005 Bellwether operator agent.
+- [ ] T006 [US1] CONN-BELLWETHER-MCP-CONNECTOR-CONTENT-R006 The connector declares what it provides to the core.
