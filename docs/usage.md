@@ -49,6 +49,22 @@ MCP tool (RF-ADR-009 §2.2.1: "a new API source is a preset, not code").
 Wiring these adapters to a live sink/schedule is a deployment-layer concern
 (`scion_sdk.runner`), not something this package does itself.
 
+## CoinGlass licensed snapshots
+
+`coinglass_macro_snapshot` reads a bounded snapshot of Bitcoin ETF flows,
+sentiment (fear and greed) or on-chain data. Its `dataset` argument is one of
+`etf`, `etf_fund_flows`, `sentiment` or `onchain`, and `mode` is `delta`. It
+needs `BELLWETHER_COINGLASS_API_KEY`, which is resolved server-side like the other
+keys, and a `license_tag` argument: an operator-owned label recorded on every
+record. The tag does not establish redistribution rights, and the snapshot does
+not claim complete history.
+
+`etf_fund_flows` also requires a Bitcoin ETF `ticker` (the other datasets refuse
+one). It joins the daily flow history with the per-ticker AUM history, only
+where their timestamps match; a flow with no matching AUM observation, or an
+invalid one, refuses the whole read. Each record keeps the capture time of each
+provider response (`flow_observed_at`, `aum_observed_at`).
+
 ## As a Python API
 
 The vendor clients are plain async functions taking an `httpx.AsyncClient` and
