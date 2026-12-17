@@ -1,124 +1,83 @@
-# Bellwether Mcp
-## MCP
+# Bellwether
 
-![PyPI - Version](https://img.shields.io/pypi/v/bellwether-mcp)
-![MCP Server](https://badge.mcpx.dev?type=server 'MCP Server')
-![PyPI - Downloads](https://img.shields.io/pypi/dd/bellwether-mcp)
-![GitHub Repo stars](https://img.shields.io/github/stars/Knuckles-Team/bellwether-mcp)
-![GitHub forks](https://img.shields.io/github/forks/Knuckles-Team/bellwether-mcp)
-![GitHub contributors](https://img.shields.io/github/contributors/Knuckles-Team/bellwether-mcp)
-![PyPI - License](https://img.shields.io/pypi/l/bellwether-mcp)
-![GitHub](https://img.shields.io/github/license/Knuckles-Team/bellwether-mcp)
-![GitHub last commit (by committer)](https://img.shields.io/github/last-commit/Knuckles-Team/bellwether-mcp)
-![GitHub pull requests](https://img.shields.io/github/issues-pr/Knuckles-Team/bellwether-mcp)
-![GitHub closed pull requests](https://img.shields.io/github/issues-pr-closed/Knuckles-Team/bellwether-mcp)
-![GitHub issues](https://img.shields.io/github/issues/Knuckles-Team/bellwether-mcp)
-![GitHub top language](https://img.shields.io/github/languages/top/Knuckles-Team/bellwether-mcp)
-![GitHub language count](https://img.shields.io/github/languages/count/Knuckles-Team/bellwether-mcp)
-![GitHub repo size](https://img.shields.io/github/repo-size/Knuckles-Team/bellwether-mcp)
-![GitHub repo file count (file type)](https://img.shields.io/github/directory-file-count/Knuckles-Team/bellwether-mcp)
-![PyPI - Wheel](https://img.shields.io/pypi/wheel/bellwether-mcp)
-![PyPI - Implementation](https://img.shields.io/pypi/implementation/bellwether-mcp)
+[Pages](https://knuckles-team.github.io/bellwether-mcp/) | [Canopy](https://knuckles-team.github.io/architecture/#repo=bellwether-mcp) | [Organization](https://knuckles-team.github.io/)
 
-> **Documentation** — Installation, deployment, and usage across the API, CLI, MCP,
-> and A2A agent interfaces are maintained in the
-> [official documentation](https://knuckles-team.github.io/bellwether-mcp/).
+[![PyPI](https://img.shields.io/pypi/v/bellwether-mcp)](https://pypi.org/project/bellwether-mcp/) [![License](https://img.shields.io/pypi/l/bellwether-mcp)](LICENSE) [![CI](https://github.com/Knuckles-Team/bellwether-mcp/actions/workflows/connector.yml/badge.svg)](https://github.com/Knuckles-Team/bellwether-mcp/actions/workflows/connector.yml)
 
----
+Read crypto market rankings and quotes, US Federal Reserve economic series as they were known on any past date, and the Fed's rate-decision calendar.
 
-## Overview
+## What you can ask
 
-Crypto discovery/rankings/market caps (CoinMarketCap), Fed macro and liquidity
-series with point-in-time vintages (FRED/ALFRED), and the FOMC decision
-calendar (hike/cut/hold, sourced) — as an MCP tool surface and, through
-`scion-sdk`'s declarative `mcp_tool` source adapter, as bounded,
-checkpointed ingestion streams intended for EG's `finance-v1` world-model
-ontology (`feat/finance-core`, not yet published — see AGENTS.md).
+- What are the ten largest cryptocurrencies by market cap right now?
+- What did the Fed funds rate series look like as published on 2022-06-01?
+- List the last few FOMC decisions with the target range and whether they hiked, cut or held.
 
-**Not a venue-specific OHLCV feed.** CoinMarketCap's general historical OHLCV
-endpoint documents hourly/daily coverage only, not minute-level exchange
-candles — pair this package with an `emerald-exchange` backend for tradable
-bars and charts.
-
----
-
-## Sources
-
-| Ledger row | Sources | Target class (provisional) |
-|---|---|---|
-| EH-412 (crypto discovery/caps) | CoinMarketCap listings/quotes/global-metrics | `Instrument`, `MacroEvent` |
-| EH-412 (Fed macro series) | FRED/ALFRED `series/observations`, `series/vintagedates` | `EconomicIndicator` |
-| EH-412 (FOMC calendar) | Curated dataset, sourced to federalreserve.gov press releases | `MacroEvent` |
-| EH-422 (macro/liquidity) | FRED named aliases: `WALCL`, `WDTGAL`, `M2SL`, `RRPONTSYD`, `WRESBAL`, `DGS10`, `DTWEXBGS` | `EconomicIndicator` |
-
-`Instrument`, `EconomicIndicator` and `MacroEvent` are the design doc's own
-proposed finance-v1 class names
-(`plans/refactor/proposals/FINANCE-INTEGRATION-20260924.md` section 4/7).
-EG's `feat/finance-core` branch, which owns finance-v1, has not published
-anything yet as of this package's build — see AGENTS.md "Ontology mapping"
-before trusting these as final.
-
----
-
-## Tools
-
-Nine MCP tools, one FastMCP server (`bellwether-mcp` console script):
-`cmc_listings`, `cmc_quotes`, `cmc_global_metrics`, `fred_macro_series_aliases`,
-`fred_series_observations`, `fred_series_observations_asof`,
-`fred_series_vintage_dates`, `fomc_calendar_list`, `coinglass_macro_snapshot`.
-
-Every tool is keyless except `cmc_*`, `fred_*` and `coinglass_*`, whose credentials are
-resolved server-side through `scion_sdk.credentials`
-(`BELLWETHER_CMC_API_KEY`, `BELLWETHER_FRED_API_KEY`, `BELLWETHER_COINGLASS_API_KEY`) — never accepted as a
-tool argument. `fomc_calendar_list` reads a packaged, curated, sourced dataset
-and needs no credential and no network.
-
-The CoinGlass source serves bounded Bitcoin ETF flows, fear-and-greed
-observations and Hyperliquid whale positions. Configure the API key and give
-each source an operator-owned license tag. The source does not establish
-redistribution rights or claim complete history.
-
-For a matched per-fund flow and AUM, configure the `coinglass_etf_fund_flows`
-source with a Bitcoin ETF `ticker` and `license_tag`. It joins CoinGlass's
-[daily flow history](https://docs.coinglass.com/reference/etf-flows-history)
-with its [per-ticker AUM history](https://docs.coinglass.com/reference/etf-aum)
-only when their timestamps match. Missing or conflicting AUM refuses the read.
-Each record retains the capture time of each provider response.
-
-See [`AGENTS.md`](AGENTS.md) for architecture, the ontology-mapping
-authority, the FOMC dataset's provenance, rate limits, and commands.
-
----
-
-## Installation
+## Use it through Arbora
 
 ```bash
-uv pip install bellwether-mcp
+arbora plugin install --harness <harness>
 ```
 
----
+`<harness>` is one of `claude-code`, `opencode`, `codex`, `grok`. Then ask your harness to find the tools: `find(intent="Bellwether tools")`. Arbora serves this connector as the fleet server `bellwether-mcp`.
 
-## Documentation
+If `find` does not list the tools, the connector is not enabled in your Arbora yet. Ask the operator of your Arbora to enable `bellwether-mcp`, or start it yourself as below.
 
-The complete documentation is published as the
-[official documentation site](https://knuckles-team.github.io/bellwether-mcp/) and is
-the recommended reference for installation, deployment, and day-to-day operation.
+Without Arbora, install the package and start the server yourself:
 
----
+```bash
+pip install bellwether-mcp
+bellwether-mcp --transport stdio
+```
 
-## Repository Owners
+## Example
 
-<img width="100%" height="180em" src="https://github-readme-stats.vercel.app/api?username=example&show_icons=true&hide_border=true&&count_private=true&include_all_commits=true" />
+Returns the recent Federal Reserve rate decisions with date, outcome and target range; needs no key and changes nothing.
 
-![GitHub followers](https://img.shields.io/github/followers/example)
-![GitHub User's stars](https://img.shields.io/github/stars/example)
+```python
+act(
+    op="fleet.call",
+    params={
+        "server": "bellwether-mcp",
+        "tool": "fomc_calendar_list",
+        "arguments": {},
+    },
+)
+```
 
----
+## Tools by purpose
 
-## Contribute
+9 tools; 9 only read and change nothing. The last column names every tool that changes or removes data.
 
-Contributions are welcome! Please ensure code quality by running local checks before submitting pull requests:
-- Format code using `ruff format .`
-- Lint code using `ruff check .`
-- Validate type-safety with `mypy .`
-- Run test suites using `pytest`
+| Purpose | What you can do | Tools that change or remove data |
+|---|---|---|
+| Crypto market data | Get market-cap rankings, quotes for chosen symbols and total market figures such as dominance and 24 hour volume. | none |
+| Economic series | Read Federal Reserve economic series, see every date a series was revised, and read it exactly as published on a past date. | none |
+| Fed decision calendar | List Federal Open Market Committee decisions with date, outcome, target range and source link. | none |
+| Licensed ETF flow data | Read a bounded snapshot of licensed Bitcoin ETF flow and sentiment data, when the operator supplies the licence tag and a key. | none |
+
+## Settings
+
+| Setting | Required | What it does |
+|---|---|---|
+| `BELLWETHER_CMC_API_KEY` | no | Your CoinMarketCap key; needed for the crypto market tools. |
+| `BELLWETHER_FRED_API_KEY` | no | Your FRED key; needed for the economic series tools. |
+| `CONTACT_EMAIL` | no | Contact address sent in the User-Agent of requests to public data sources. |
+| `USER_AGENT` | no | Override the User-Agent sent to data sources. |
+| `CMC_BASE_URL` | no | Override the crypto market data endpoint. |
+| `FRED_BASE_URL` | no | Override the economic series endpoint. |
+| `FOMC_SOURCE_URL` | no | Override the source of the rate-decision calendar. |
+
+Transport, port, TLS profile and telemetry settings that every connector shares come from the SDK (`SCION_*` and `MCP_*`; see the scion-sdk documentation). Secrets are never written to logs.
+
+## Development
+
+```bash
+scripts/bootstrap.sh
+uv run pytest
+```
+
+Architecture and the full environment-variable reference are in [`docs/`](docs/).
+
+## License
+
+MIT. See [LICENSE](LICENSE).
