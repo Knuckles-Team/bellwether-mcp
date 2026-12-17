@@ -54,6 +54,9 @@ The repository pre-commit hooks apply: `ruff-format`, `connector-standard`, `sec
 ## Production caller chain
 
 1. `CONN-BELLWETHER-MCP-CONNECTOR-CONTENT-R001`: the scion_sdk.connector entry point bellwether-mcp in pyproject.toml resolves to bellwether_mcp/__init__.py::connector, and bellwether_mcp/mcp/server.py::build_server passes scion_sdk.mcp.content.ConnectorContent.for_package so the server lists the packaged skill, ontology and prompt surfaces.
+2. `CONN-BELLWETHER-MCP-CONNECTOR-CONTENT-R003`: MCP `prompts/list` -> `bellwether_mcp/prompts/bellwether-crypto-analyst.json` served by the SDK from the package.
+3. `CONN-BELLWETHER-MCP-CONNECTOR-CONTENT-R004`: MCP `prompts/list` -> `bellwether_mcp/prompts/bellwether-macro-analyst.json` served by the SDK from the package.
+4. `CONN-BELLWETHER-MCP-CONNECTOR-CONTENT-R005`: MCP `prompts/list` -> `bellwether_mcp/prompts/bellwether-operator.json` served by the SDK from the package.
 
 ## Cross-repo seams
 

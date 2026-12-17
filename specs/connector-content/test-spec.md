@@ -5,6 +5,9 @@ Governing spec: [spec.md](spec.md).
 | Test ID | Requirement | Proving test | Expected observation |
 |---|---|---|---|
 | T-001 | `CONN-BELLWETHER-MCP-CONNECTOR-CONTENT-R001` | `tests/test_default_content_surfaces.py` | The listings include the packaged skills, ontology and prompts. |
+| T-002 | `CONN-BELLWETHER-MCP-CONNECTOR-CONTENT-R003` | `tests/test_agent_rows.py` | The prompt `bellwether-crypto-analyst` has exactly one row and the row names only tools the prompt holds. |
+| T-003 | `CONN-BELLWETHER-MCP-CONNECTOR-CONTENT-R004` | `tests/test_agent_rows.py` | The prompt `bellwether-macro-analyst` has exactly one row and the row names only tools the prompt holds. |
+| T-004 | `CONN-BELLWETHER-MCP-CONNECTOR-CONTENT-R005` | `tests/test_agent_rows.py` | The prompt `bellwether-operator` has exactly one row and the row names only tools the prompt holds. |
 
 ## Row test entries
 

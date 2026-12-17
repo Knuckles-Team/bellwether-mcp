@@ -33,10 +33,16 @@ The `bellwether-mcp` server serves its packaged skills, prompts and ontology to 
 ## Requirements
 
 - **FR-001**: Default content. Rows: `CONN-BELLWETHER-MCP-CONNECTOR-CONTENT-R001`.
+- **FR-002**: Crypto analyst agent. Rows: `CONN-BELLWETHER-MCP-CONNECTOR-CONTENT-R003`.
+- **FR-003**: Macro analyst agent. Rows: `CONN-BELLWETHER-MCP-CONNECTOR-CONTENT-R004`.
+- **FR-004**: Bellwether operator agent. Rows: `CONN-BELLWETHER-MCP-CONNECTOR-CONTENT-R005`.
 
 ## Success Criteria
 
 - **SC-001**: `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. Rows: `CONN-BELLWETHER-MCP-CONNECTOR-CONTENT-R001`.
+- **SC-002**: The prompt `bellwether-crypto-analyst` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-BELLWETHER-MCP-CONNECTOR-CONTENT-R003`.
+- **SC-003**: The prompt `bellwether-macro-analyst` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-BELLWETHER-MCP-CONNECTOR-CONTENT-R004`.
+- **SC-004**: The prompt `bellwether-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-BELLWETHER-MCP-CONNECTOR-CONTENT-R005`.
 
 ## Assumptions
 
@@ -48,3 +54,6 @@ The `bellwether-mcp` server serves its packaged skills, prompts and ontology to 
 | Label | Rows | Design section | Test ID | Evidence |
 |---|---|---|---|---|
 | FR-001 | `CONN-BELLWETHER-MCP-CONNECTOR-CONTENT-R001` | [plan.md](plan.md) | T-001 | [test-spec.md](test-spec.md) |
+| FR-002 | `CONN-BELLWETHER-MCP-CONNECTOR-CONTENT-R003` | [plan.md](plan.md) | T-002 | [test-spec.md](test-spec.md) |
+| FR-003 | `CONN-BELLWETHER-MCP-CONNECTOR-CONTENT-R004` | [plan.md](plan.md) | T-003 | [test-spec.md](test-spec.md) |
+| FR-004 | `CONN-BELLWETHER-MCP-CONNECTOR-CONTENT-R005` | [plan.md](plan.md) | T-004 | [test-spec.md](test-spec.md) |
